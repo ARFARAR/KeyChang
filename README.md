@@ -49,7 +49,7 @@ Just type. A word is checked when you end it with a Space or a Tab.
 - **Double press of the right ⌥** right after a correction undoes it. At any other time it converts the
   last word by hand; pressed again, it turns the same word back. With no last word known, after a click
   for example, it converts the selection.
-- **It learns from you.** A word you leave undone is never corrected again. A word converted by hand ten
+- **It learns from you.** A word you leave undone is never corrected again. A word converted by hand three
   times converts by itself.
 - **Languages** in the menu: tick the ones it corrects between. Two or more, all of them with each other;
   one or none, it corrects nothing by itself. English and Russian are ticked from the start, French is one
@@ -68,8 +68,8 @@ The words KeyChang learns from you are not hidden in a database. They are lines 
 read and edit: **Open Glossary…** in the menu, or `~/Library/Application Support/KeyChang/glossary.txt`. This
 is deliberate: you can see everything the app remembers about you, and change it.
 
-- **Ten conversions by hand make a rule.** Each time you convert a word with the double ⌥ and leave it so,
-  its count goes up by one. At **10** the app remembers that this combination of letters must **always** be
+- **Three conversions by hand make a rule.** Each time you convert a word with the double ⌥ and leave it so,
+  its count goes up by one. At **3** the app remembers that this combination of letters must **always** be
   converted to the other layout, whatever its other checks say.
 - The count is kept as `typed -> converted count`:
 
@@ -77,7 +77,7 @@ is deliberate: you can see everything the app remembers about you, and change it
   ытса -> sncf 2
   ```
 
-- Write `10` yourself, and the rule works at once. Delete the line, and it is forgotten. The app picks the
+- Write `3` yourself, and the rule works at once. Delete the line, and it is forgotten. The app picks the
   change up when you save the file; no restart is needed.
 - The spelling counts exactly: `ытса` and `Ытса` are two different entries.
 - A double ⌥ right after such a conversion takes it back and, if you leave it so, forgets the rule.

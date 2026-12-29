@@ -6,8 +6,8 @@ import Foundation
 /// file, in a last section `written(into:)` rewrites while his own lines stay as they are (I1).
 /// Lookups are case-sensitive: «ытса» and «Ытса» are two pairs.
 public struct LearnedConversions: Equatable, Sendable {
-    /// The owner's number (D4, 2026-11-17): the tenth conversion makes the rule.
-    public static let solidifyCount = 10
+    /// The owner's number (D4, 2026-12-29): the third conversion makes the rule.
+    public static let solidifyCount = 3
     /// The section's first line: a comment, so `Glossary(text:)` skips it.
     public static let sectionHeader =
         "# Kept by KeyChang: \"typed -> converted count\" per word you converted by gesture; delete a line or edit its count."

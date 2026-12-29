@@ -52,7 +52,7 @@ Retirer l’accès à une app en marche par laquelle passe le clavier peut bloqu
   elle convertit le dernier mot ; une nouvelle double pression rétablit ce même mot. Si l’app ne connaît
   pas de dernier mot, après un clic par exemple, elle convertit la sélection.
 - **Elle apprend de vous.** Un mot dont vous laissez la correction annulée n’est plus jamais corrigé. Un mot
-  converti dix fois à la main est ensuite converti tout seul.
+  converti trois fois à la main est ensuite converti tout seul.
 - **« Langues »** dans le menu : cochez celles entre lesquelles corriger. Avec deux ou plus, toutes entre
   elles ; avec une seule ou aucune, l’app ne corrige rien d’elle-même. L’anglais et le russe sont cochés dès
   le départ, le français est à un clic.
@@ -72,8 +72,8 @@ simple fichier texte que vous pouvez lire et modifier : **« Ouvrir le glossaire
 `~/Library/Application Support/KeyChang/glossary.txt`. C’est un choix délibéré : vous voyez tout ce que l’app
 retient de vous, et vous pouvez le changer.
 
-- **Dix conversions à la main font une règle.** Chaque fois que vous convertissez un mot par la double
-  pression sur ⌥ et que vous le laissez ainsi, son compteur augmente de un. À **10**, l’app retient que cette
+- **Trois conversions à la main font une règle.** Chaque fois que vous convertissez un mot par la double
+  pression sur ⌥ et que vous le laissez ainsi, son compteur augmente de un. À **3**, l’app retient que cette
   combinaison de lettres doit **toujours** être convertie dans l’autre disposition, quoi que disent ses autres
   vérifications.
 - Le compteur est noté sous la forme `mot tapé -> mot converti compteur` :
@@ -82,7 +82,7 @@ retient de vous, et vous pouvez le changer.
   ытса -> sncf 2
   ```
 
-- Écrivez `10` vous-même, et la règle s’applique aussitôt. Supprimez la ligne, et elle est oubliée. L’app
+- Écrivez `3` vous-même, et la règle s’applique aussitôt. Supprimez la ligne, et elle est oubliée. L’app
   prend la modification en compte dès que vous enregistrez le fichier, sans redémarrage.
 - L’orthographe compte exactement : `ытса` et `Ытса` sont deux entrées différentes.
 - Une double pression sur ⌥ juste après une telle conversion l’annule et, si vous en restez là, oublie la règle.

@@ -51,10 +51,10 @@ The gesture, a double press of the right ⌥ (Option):
   that word, there and back;
 - if the app knows no last word (you have just clicked or switched windows), it converts the selection.
 
-The app learns from the words you convert: after ten conversions of the same spelling by hand, it always
+The app learns from the words you convert: after three conversions of the same spelling by hand, it always
 converts that word by itself. The dictionary is open on purpose: "Open Glossary…" shows a plain text file
 with everything the app remembers, in lines such as «ытса -> sncf 2», where 2 is the count. Delete a
-line to forget it, or write 10 to make the rule work at once. The gesture right after such a conversion
+line to forget it, or write 3 to make the rule work at once. The gesture right after such a conversion
 undoes it and resets the count.
 
 The menu:
