@@ -1,0 +1,6 @@
+# SwiftPM and app bundle output
+.build/
+.swiftpm/
+build/
+
+.DS_Store

@@ -1,0 +1,10 @@
+KeyChang
+Copyright 2026 Aleksei Riapolov
+
+This product was created by Aleksei Riapolov.
+Original source: https://github.com/ARFARAR/KeyChang
+
+The word lists in Data/frequency come from FrequencyWords by hermitdave
+(https://github.com/hermitdave/FrequencyWords), derived from OpenSubtitles 2018,
+and are licensed under CC-BY-SA-4.0, not under the Apache License. See
+Data/frequency/LICENSE.md.
