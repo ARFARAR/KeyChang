@@ -7,6 +7,8 @@ let package = Package(
     targets: [
         .target(name: "KeyChangCore"),
         .target(name: "KeyChangMac", dependencies: ["KeyChangCore"]),
-        .executableTarget(name: "KeyChang", dependencies: ["KeyChangMac", "KeyChangCore"]),
+        // D17: the only target with networking; it depends on none that sees keys.
+        .target(name: "KeyChangUpdate"),
+        .executableTarget(name: "KeyChang", dependencies: ["KeyChangMac", "KeyChangCore", "KeyChangUpdate"]),
     ]
 )

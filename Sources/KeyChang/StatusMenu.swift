@@ -82,6 +82,10 @@ final class StatusMenu: NSObject, NSMenuDelegate {
             return NSMenuItem(title: text, action: nil, keyEquivalent: noKeyEquivalent)
         case .separator:
             return .separator()
+        case .offerUpdate(let version):
+            return choice(entry, title: texts.offerUpdate(version.description), target: target)
+        case .updateFailed:
+            return choice(entry, title: texts.updateFailed, target: target)
         case .toggle(let title):
             return choice(entry, title: title, target: target)
         case .grantAccess:
@@ -95,6 +99,12 @@ final class StatusMenu: NSObject, NSMenuDelegate {
         case .skipListsAndTables(let checked):
             let item = choice(entry, title: texts.skipListsAndTables, checked: checked, target: target)
             item.toolTip = texts.skipListsAndTablesToolTip
+            return item
+        case .launchAtLogin(let checked):
+            return choice(entry, title: texts.launchAtLogin, checked: checked, target: target)
+        case .checkForUpdates(let checked):
+            let item = choice(entry, title: texts.checkForUpdates, checked: checked, target: target)
+            item.toolTip = texts.checkForUpdatesToolTip
             return item
         case .languages(let items):
             return submenu(texts.languages, of: items.map(MenuEntry.language), texts: texts, target: target)

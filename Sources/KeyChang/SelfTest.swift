@@ -62,8 +62,8 @@ enum SelfTest {
     /// The EN and RU layouts of the owner's Mac (architecture F1).
     static let abc = LayoutID("com.apple.keylayout.ABC")
     static let russian = LayoutID("com.apple.keylayout.RussianWin")
-    /// What the French cases tick (D15).
-    private static let withFrench = ShellConstants.languagesByDefault.union([Language("fr")])
+    /// What the case without French ticks (D15).
+    private static let withoutFrench = ShellConstants.languagesByDefault.subtracting([Language("fr")])
 
     /// P15 (D4): the word of the learned-conversion steps: «ытса» typed on RussianWin, meant as "sncf". In no
     /// frequency list and no glossary, and the app leaves it as typed, so only the gesture converts it until
@@ -108,11 +108,11 @@ enum SelfTest {
         Case(layout: abc, typed: "eetee ", optionKeys: [0, 3], expected: "été ", expectedLayout: abc),
         Case(layout: abc, typed: "ca ", optionKeys: [0], expected: "ça ", expectedLayout: abc),
         // D13: French on ABC.
-        Case(layout: russian, typed: "ищтощгк ", languages: withFrench, expected: "bonjour ", expectedLayout: abc),
-        Case(layout: russian, typed: "сэуые ", languages: withFrench, expected: "c'est ", expectedLayout: abc),
+        Case(layout: russian, typed: "ищтощгк ", expected: "bonjour ", expectedLayout: abc),
+        Case(layout: russian, typed: "сэуые ", expected: "c'est ", expectedLayout: abc),
         // D15: a French word stays only while French is on; off, its keys mean «угу».
-        Case(layout: abc, typed: "eue ", languages: withFrench, expected: "eue ", expectedLayout: abc),
-        Case(layout: abc, typed: "eue ", expected: "угу ", expectedLayout: russian),
+        Case(layout: abc, typed: "eue ", expected: "eue ", expectedLayout: abc),
+        Case(layout: abc, typed: "eue ", languages: withoutFrench, expected: "угу ", expectedLayout: russian),
         // D15: with one language ticked nothing is corrected.
         Case(layout: abc, typed: "ghbdtn ", languages: [Language("en")], expected: "ghbdtn ", expectedLayout: abc),
         // D3: Return ends the word without a correction.

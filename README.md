@@ -11,7 +11,7 @@ switched for you.
 | `ghbdtn` | `привет` | Russian |
 
 English and French share the ABC layout, so a word is converted between that layout and the Russian one.
-French is ticked in the menu's Languages; English and Russian are on from the start.
+All three languages are on from the start; the menu's Languages lets you untick any.
 
 **[Download KeyChang.dmg](https://github.com/ARFARAR/KeyChang/releases/latest)** · beta · macOS 14 or
 newer, Apple Silicon · [Français](README.fr.md) · [Русский](README.ru.md)
@@ -52,15 +52,18 @@ Just type. A word is checked when you end it with a Space or a Tab.
 - **It learns from you.** A word you leave undone is never corrected again. A word converted by hand three
   times converts by itself.
 - **Languages** in the menu: tick the ones it corrects between. Two or more, all of them with each other;
-  one or none, it corrects nothing by itself. English and Russian are ticked from the start, French is one
-  click away.
+  one or none, it corrects nothing by itself. English, French and Russian are ticked from the start.
 - **French** is typed on the ABC layout. Accents are never added: «акфтсфшы» becomes `francais`. A word
   with a letter typed through ⌥ (é, ç, œ) is never touched.
 - **Menu Language**: English, French or Russian; the system's until you pick one.
 - **Open Glossary…**: your own list of words to leave alone, one a line.
+- **Launch at Login** is off until you tick it.
+- **New Version 0.5! Update?** appears at the top of the menu when there is one. One click downloads it,
+  checks it, replaces the app and starts it again; you need not grant the access anew. **Check for Updates**
+  switches the daily check off.
 
 It leaves alone password fields, a word ended with Return, and, unless you switch it off, lists and
-tables. It does not start at login by itself: add it in System Settings → General → Login Items.
+tables.
 
 ### Your dictionary is open, on purpose
 
@@ -107,8 +110,12 @@ are corrected, and at most 0.03 % of correct ones are changed by mistake; real t
 
 An app that sees the keyboard has to earn trust. These are properties of the code, which you can check:
 
-- **No network.** There is no networking code, and the app links no networking framework. It has no
-  updater, no analytics and no crash reports. Check it: `otool -L KeyChang.app/Contents/MacOS/KeyChang`.
+- **The network is for updates only.** At launch and once a day the app asks GitHub for the latest release;
+  untick **Check for Updates** and it never does. The request says nothing about you or your typing; GitHub
+  sees your IP address, as any site does. The networking code is one module, `Sources/KeyChangUpdate`, which
+  has no access to the modules that see keys. No analytics, no crash reports.
+- **An update must carry the author's signature.** The app installs only a newer version signed with the same
+  certificate as itself. Whoever broke into the GitHub account could not send you their own app this way.
 - **No third-party code.** The package has no dependencies: only Swift and macOS itself.
 - **What you type is not stored.** The words before the caret live in memory only and are forgotten at a
   click, Return or change of app. On disk there are the settings and your glossary, a plain text file in
@@ -130,7 +137,8 @@ What it does not promise:
   clipboard and may stay in a clipboard manager's history.
 - When it starts it runs your login shell once to read `PATH`, so that names of installed commands are left alone.
 - It is not sandboxed and not notarized by Apple. If you would rather not trust the build, check its SHA-256
-  against the release page or build it yourself.
+  against the release page or build it yourself. A copy you signed yourself does not take our updates: change
+  the two addresses in `Bundle/Info.plist` to your own.
 
 ## Build
 

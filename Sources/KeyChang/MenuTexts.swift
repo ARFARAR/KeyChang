@@ -15,6 +15,15 @@ struct MenuTexts {
     /// I6: the switch that keeps lists and tables off limits, and why a correction there can do harm.
     let skipListsAndTables: String
     let skipListsAndTablesToolTip: String
+    /// D18: the switch of the start at login.
+    let launchAtLogin: String
+    /// D17: the switch of the daily question for a new version, and what that question tells (I8).
+    let checkForUpdates: String
+    let checkForUpdatesToolTip: String
+    /// D17: the menu's first line: a new version to install by one click, its installation, its failure.
+    let offerUpdate: @Sendable (_ version: String) -> String
+    let updating: String
+    let updateFailed: String
     /// D15: the submenu of the languages; what one without its layout needs, by System Settings' own names.
     let languages: String
     let noLayoutToolTip: String
@@ -44,6 +53,12 @@ struct MenuTexts {
         clipboardFallbackToolTip: "Выключено по умолчанию: выделенный текст проходит через буфер обмена и его историю",
         skipListsAndTables: "Не исправлять в списках и таблицах",
         skipListsAndTablesToolTip: "Буквы там выбирают строку, а Backspace может удалить письмо в Mail",
+        launchAtLogin: "Запускать при входе",
+        checkForUpdates: "Проверять обновления",
+        checkForUpdatesToolTip: "Раз в сутки спрашивает GitHub о новой версии; о вас и о том, что вы печатаете, не отправляется ничего",
+        offerUpdate: { "Новая версия \($0)! Обновить?" },
+        updating: "Обновляю…",
+        updateFailed: "Не удалось обновить. Открыть страницу",
         languages: "Языки",
         noLayoutToolTip: "Включите раскладку этого языка: Системные настройки → Клавиатура → Источники ввода",
         menuLanguage: "Язык меню",
@@ -66,6 +81,12 @@ struct MenuTexts {
         clipboardFallbackToolTip: "Off by default: the selected text passes through the clipboard and its history",
         skipListsAndTables: "Don’t Correct in Lists and Tables",
         skipListsAndTablesToolTip: "Letters there select a row, and Backspace can delete a message in Mail",
+        launchAtLogin: "Launch at Login",
+        checkForUpdates: "Check for Updates",
+        checkForUpdatesToolTip: "Asks GitHub once a day for a new version; nothing about you or what you type is sent",
+        offerUpdate: { "New Version \($0)! Update?" },
+        updating: "Updating…",
+        updateFailed: "Update failed. Open the page",
         languages: "Languages",
         noLayoutToolTip: "Add this language’s layout: System Settings → Keyboard → Input Sources",
         menuLanguage: "Menu Language",
@@ -88,6 +109,12 @@ struct MenuTexts {
         clipboardFallbackToolTip: "Désactivé par défaut : le texte sélectionné passe par le presse-papiers et son historique",
         skipListsAndTables: "Ne pas corriger dans les listes et les tableaux",
         skipListsAndTablesToolTip: "Les lettres y sélectionnent une ligne, et la touche Retour arrière peut supprimer un message dans Mail",
+        launchAtLogin: "Lancer à l’ouverture de session",
+        checkForUpdates: "Rechercher les mises à jour",
+        checkForUpdatesToolTip: "Demande une fois par jour à GitHub s’il existe une nouvelle version. Rien n’est envoyé sur vous ni sur ce que vous tapez",
+        offerUpdate: { "Nouvelle version \($0) ! Mettre à jour ?" },
+        updating: "Mise à jour…",
+        updateFailed: "La mise à jour a échoué. Ouvrir la page",
         languages: "Langues",
         noLayoutToolTip: "Ajoutez la disposition de clavier de cette langue : Réglages Système → Clavier",
         menuLanguage: "Langue du menu",

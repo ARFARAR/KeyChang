@@ -2,7 +2,7 @@ KeyChang — beta
 
 For people who type in English, French and Russian. Fixes words typed in the wrong keyboard layout: after
 a space «руддщ» becomes "hello", «ещгощгкы» becomes "toujours", "ghbdtn" becomes «привет», and the layout
-switches by itself. It lives in the menu bar. French is ticked in its Languages menu.
+switches by itself. It lives in the menu bar.
 
 You need: a Mac with Apple Silicon, macOS 14 or newer, the ABC layout (for English and French) and a
 Russian one enabled.
@@ -28,8 +28,7 @@ Just type. A word is checked when you put a Space or a Tab after it.
 
 What is corrected by itself:
 - words of three letters or more typed in the wrong layout: «руддщ» → "hello", "ghbdtn" → «привет»;
-- French words the same way, once French is ticked in the Languages menu (it is off at first):
-  «ещгощгкы» → "toujours". Type French on the ABC layout. Accents are not added;
+- French words the same way: «ещгощгкы» → "toujours". Type French on the ABC layout. Accents are not added;
 - words of one letter: English «ф» → "a", «ш» → "i"; Russian "f" → «а», "d" → «в», "b" → «и»,
   "c" → «с», "e" → «у», "j" → «о», "r" → «к», "z" → «я». The price: a lone English letter, as in "plan b",
   becomes Russian too; the gesture below undoes it;
@@ -58,11 +57,13 @@ line to forget it, or write 3 to make the rule work at once. The gesture right a
 undoes it and resets the count.
 
 The menu:
-- Languages: tick the ones to correct between. English and Russian are ticked at first, French is
-  one click away. With two or more ticked it corrects between all of them; with one or none it corrects
-  nothing by itself;
+- Languages: tick the ones to correct between. English, French and Russian are ticked at
+  first. With two or more ticked it corrects between all of them; with one or none it corrects nothing by
+  itself;
 - Menu Language: English, French or Russian; the system's until you pick one;
 - Open Glossary…: your words and terms to leave alone, one a line;
+- Launch at Login: off until you tick it;
+- Check for Updates: once a day the app asks GitHub for the latest version; untick it to stop that;
 - Turn Off pauses the app, Quit ends it.
 
 
@@ -70,16 +71,16 @@ IMPORTANT
 
 - Do not turn KeyChang off in Accessibility or remove it from there while it runs: choose Quit in its
   menu first. Otherwise typing may freeze.
-- It does not start at login by itself. To have it start: System Settings → General → Login Items.
-- What you type is not stored or sent anywhere: the app has no network code. On disk it keeps only its
-  settings and your glossary (~/Library/Application Support/KeyChang): the words you undid by gesture and
-  the words you converted by gesture, with a count. Nothing else you type goes there.
+- What you type is not stored or sent anywhere: the network is used for updates only. On disk the app keeps
+  only its settings and your glossary (~/Library/Application Support/KeyChang): the words you undid by
+  gesture and the words you converted by gesture, with a count. Nothing else you type goes there.
 
 
 UPDATE AND REMOVE
 
-- Update: Quit, replace KeyChang.app in Applications with the new one, repeat steps 2–3. You need not
-  grant the access again.
+- Update: when there is a new version, the menu begins with "New Version …! Update?". Click it: the app
+  replaces itself and starts again. It takes only versions signed by me. You need not grant the access
+  again. If you have 0.3, do it by hand once: Quit, replace KeyChang.app in Applications, repeat steps 2–3.
 - Remove: Quit, delete KeyChang.app, then remove KeyChang from the Accessibility list.
 
 

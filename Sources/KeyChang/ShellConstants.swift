@@ -19,7 +19,7 @@ enum ShellConstants {
     /// correction erases with Backspace (knowledge of macOS, not measured).
     static let skipListsAndTablesByDefault = true
     /// D15: ticked until the owner chooses; French costs Russian a few words (D13).
-    static let languagesByDefault: Set<Language> = [Language("ru"), Language("en")]
+    static let languagesByDefault: Set<Language> = [Language("en"), Language("fr"), Language("ru")]
 
     /// UserDefaults key of one language's tick (D15), `language.ru`; renaming it silently resets the
     /// owner's choice.
@@ -34,6 +34,22 @@ enum ShellConstants {
     static let soundKey = "sound"
     /// D7: «Звук при исправлении» is off by default.
     static let soundByDefault = false
+    /// UserDefaults key of the switch «Проверять обновления» (D17); renaming it silently resets the
+    /// owner's choice.
+    static let checkForUpdatesKey = "checkForUpdates"
+    /// D17: on by default, so a new version is heard of at all; the question carries nothing but the app's name (I8).
+    static let checkForUpdatesByDefault = true
+    /// Info.plist keys of the app's own version, of the address that names the latest release, and of the page
+    /// for a person; the bundle's signature seals them (D17).
+    static let versionInfoKey = "CFBundleShortVersionString"
+    static let updateFeedInfoKey = "KeyChangUpdateFeed"
+    static let releasesPageInfoKey = "KeyChangReleasesPage"
+    /// How often the app looks whether it is time to ask (D17): a question that failed, as at login before
+    /// the network, is asked again this soon, and the daily one is late by no more.
+    static let updateLookInterval = Duration.seconds(10 * 60)
+    /// A new version that still runs this long after its launch has read its bundle and started its tap:
+    /// the old one goes (D17). Nothing is corrected meanwhile if it does not run, so no longer.
+    static let updateSettleTime = Duration.seconds(3)
     /// The standard macOS quit shortcut, ⌘Q.
     static let quitKeyEquivalent = "q"
     /// System Settings at Privacy & Security › Accessibility; the URL scheme System Settings registers.

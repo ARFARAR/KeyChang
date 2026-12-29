@@ -11,8 +11,8 @@ et il devient celui que vous vouliez écrire ; la disposition change toute seule
 | `ghbdtn` | `привет` | russe |
 
 L’anglais et le français partagent la disposition ABC : un mot est donc converti entre cette disposition et
-la disposition russe. Le français se coche dans le menu « Langues » ; l’anglais et le russe sont actifs dès
-le départ.
+la disposition russe. Les trois langues sont actives dès le départ ; le menu « Langues » permet d’en
+décocher.
 
 **[Télécharger KeyChang.dmg](https://github.com/ARFARAR/KeyChang/releases/latest)** · bêta · macOS 14 ou
 version ultérieure, Apple Silicon · [English](README.md) · [Русский](README.ru.md)
@@ -54,16 +54,19 @@ Retirer l’accès à une app en marche par laquelle passe le clavier peut bloqu
 - **Elle apprend de vous.** Un mot dont vous laissez la correction annulée n’est plus jamais corrigé. Un mot
   converti trois fois à la main est ensuite converti tout seul.
 - **« Langues »** dans le menu : cochez celles entre lesquelles corriger. Avec deux ou plus, toutes entre
-  elles ; avec une seule ou aucune, l’app ne corrige rien d’elle-même. L’anglais et le russe sont cochés dès
-  le départ, le français est à un clic.
+  elles ; avec une seule ou aucune, l’app ne corrige rien d’elle-même. L’anglais, le français et le russe
+  sont cochés dès le départ.
 - **Le français** se tape avec la disposition ABC. Les accents ne sont jamais ajoutés : « акфтсфшы » devient
   `francais`. Un mot contenant une lettre tapée avec ⌥ (é, ç, œ) n’est jamais modifié.
 - **« Langue du menu »** : anglais, français ou russe ; celle du système tant que vous n’avez pas choisi.
 - **« Ouvrir le glossaire… »** : votre propre liste de mots à ne pas toucher, un par ligne.
+- **« Lancer à l’ouverture de session »** est désactivé tant que vous ne le cochez pas.
+- **« Nouvelle version 0.5 ! Mettre à jour ? »** apparaît en haut du menu quand il y en a une. Un clic la
+  télécharge, la vérifie, remplace l’app et la relance ; l’autorisation reste valable. **« Rechercher les
+  mises à jour »** permet de désactiver la vérification quotidienne.
 
 L’app ne touche pas aux champs de mot de passe, ni à un mot terminé par Retour, ni, sauf si vous désactivez
-ce réglage, aux listes et aux tableaux. Elle ne s’ouvre pas d’elle-même avec la session : ajoutez-la dans
-Réglages Système → Général → « Ouverture et extensions ».
+ce réglage, aux listes et aux tableaux.
 
 ### Un dictionnaire ouvert, volontairement
 
@@ -114,9 +117,14 @@ par erreur ; les chiffres seront différents sur de vrais textes.
 
 Une app qui voit le clavier doit mériter la confiance. Voici des propriétés du code, que vous pouvez vérifier :
 
-- **Pas de réseau.** Il n’y a aucun code réseau, et l’app n’est liée à aucune bibliothèque réseau. Ni mise à
-  jour automatique, ni statistiques, ni rapports de plantage. Pour vérifier :
-  `otool -L KeyChang.app/Contents/MacOS/KeyChang`.
+- **Le réseau ne sert qu’aux mises à jour.** Au lancement puis une fois par jour, l’app demande à GitHub
+  quelle est la dernière version ; décochez **« Rechercher les mises à jour »** et elle ne le fait plus. La
+  requête ne dit rien de vous ni de ce que vous tapez ; GitHub voit votre adresse IP, comme tout site. Le code
+  réseau tient dans un seul module, `Sources/KeyChangUpdate`, qui n’a pas accès à ceux qui voient les touches.
+  Ni statistiques, ni rapports de plantage.
+- **Une mise à jour doit porter la signature de l’auteur.** L’app n’installe qu’une version plus récente,
+  signée avec le même certificat qu’elle. Quelqu’un qui aurait piraté le compte GitHub ne pourrait pas vous
+  envoyer sa propre app par ce moyen.
 - **Pas de code tiers.** Le projet n’a aucune dépendance : seulement Swift et macOS.
 - **Ce que vous tapez n’est pas conservé.** Les mots avant le curseur ne vivent qu’en mémoire et sont oubliés
   au clic, à Retour ou au changement d’app. Sur le disque se trouvent les réglages et votre glossaire, un

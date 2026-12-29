@@ -1,3 +1,5 @@
+import KeyChangUpdate
+
 /// Whether macOS holds Secure Event Input (open question Q3): no key reaches the tap then.
 enum SecureInputState: Equatable {
     case off
@@ -22,17 +24,27 @@ struct MenuState: Equatable {
     /// Whether the event tap runs; with the grant it may still have failed to start.
     var tapRunning: Bool
     var secureInput: SecureInputState
+    /// Whether macOS starts the app at login (D18); macOS's own answer.
+    var launchesAtLogin: Bool
+    var checksForUpdates: Bool
+    /// What there is to say about a new version (D17).
+    var update: UpdateOffer
 }
 
 /// One line of the menu; every entry but a notice, a separator and a submenu is something to choose.
 enum MenuEntry: Equatable {
+    /// D17: a newer version, installed when chosen; and an installation that failed, whose page opens.
+    case offerUpdate(AppVersion)
+    case updateFailed
     case toggle(title: String)
-    /// Why nothing is corrected now: a line to read, not to click.
+    /// Why nothing is corrected now, or that an update is being installed: a line to read, not to click.
     case notice(String)
     case grantAccess
     case sound(checked: Bool)
     case clipboardFallback(checked: Bool)
     case skipListsAndTables(checked: Bool)
+    case launchAtLogin(checked: Bool)
+    case checkForUpdates(checked: Bool)
     /// The submenu «Языки» (D15) with its lines.
     case languages([LanguageItem])
     /// One line of that submenu.
@@ -48,11 +60,18 @@ enum MenuEntry: Equatable {
 
 /// The menu of architecture D7 as data: the status menu renders exactly these entries.
 enum MenuModel {
-    /// Why nothing is corrected comes first: the missing grant with the item that asks for it, or,
-    /// with the grant, a tap that does not run or too few languages (D15); then Secure Input (Q3); then the everyday menu.
+    /// News of a version comes first of all (D17). Then why nothing is corrected: the missing grant with the
+    /// item that asks for it, or, with the grant, a tap that does not run or too few languages (D15); then
+    /// Secure Input (Q3); then the everyday menu.
     static func entries(for state: MenuState) -> [MenuEntry] {
         let texts = state.menuLanguage.texts
         var entries: [MenuEntry] = []
+        switch state.update {
+        case .none: break
+        case .available(let version): entries.append(.offerUpdate(version))
+        case .installing: entries.append(.notice(texts.updating))
+        case .failed: entries.append(.updateFailed)
+        }
         if !state.accessibilityGranted {
             entries += [.notice(texts.accessibilityNotice), .grantAccess]
         } else if !state.tapRunning {
@@ -69,6 +88,8 @@ enum MenuModel {
             .sound(checked: state.sound),
             .clipboardFallback(checked: state.clipboardFallback),
             .skipListsAndTables(checked: state.skipListsAndTables),
+            .launchAtLogin(checked: state.launchesAtLogin),
+            .checkForUpdates(checked: state.checksForUpdates),
         ]
         if !state.languages.isEmpty { entries.append(.languages(state.languages)) }
         entries += [.menuLanguages(chosen: state.chosenMenuLanguage), .openGlossary, .separator, .quit]

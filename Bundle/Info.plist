@@ -13,9 +13,13 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.3</string>
+	<string>0.4</string>
 	<key>CFBundleVersion</key>
-	<string>3</string>
+	<string>4</string>
+	<key>KeyChangReleasesPage</key>
+	<string>https://github.com/ARFARAR/KeyChang/releases/latest</string>
+	<key>KeyChangUpdateFeed</key>
+	<string>https://api.github.com/repos/ARFARAR/KeyChang/releases/latest</string>
 	<key>LSMinimumSystemVersion</key>
 	<string>14.0</string>
 	<key>LSUIElement</key>

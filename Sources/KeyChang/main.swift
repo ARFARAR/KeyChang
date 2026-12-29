@@ -7,15 +7,19 @@ import Foundation
 import KeyChangCore
 import KeyChangMac
 import os
+import ServiceManagement
 
 // P8, P10: asks for Accessibility and reports the permission state (probe S4), runs
 // the menu of architecture D7 and, with the grant — at launch or whenever it comes — the event tap
 // over its word engine, with the owner's glossary file watched for his edits (D4); the grant is
-// watched for the whole run, and the tap stops when it goes. After launch nothing the system
+// watched for the whole run, and the tap stops when it goes. It asks for a new version and installs
+// it when the owner says so (`Updates`, D17). After launch nothing the system
 // answers is fatal: each error is logged. Fatal at launch only: no bundle; the owner's glossary file
-// without a location and the menu without its system sound or icon (`StatusMenu`), both logged
+// without a location, the bundle's facts about updates missing or malformed (`Updates`) and the menu
+// without its system sound or icon (`StatusMenu`), all logged
 // first. A bundled frequency list that yields no words traps, unlogged, at a tap start (Core).
-// `--selftest` (`make e2e`) types fixed phrases into its own window and exits 0 when all pass.
+// `--selftest` (`make e2e`) types fixed phrases into its own window and exits 0 when all pass; it
+// asks for no new version and leaves the login item alone.
 
 guard let bundleID = Bundle.main.bundleIdentifier else {
     fatalError("KeyChang must be launched as its .app bundle via LaunchServices (`make run`), not as a bare binary")
@@ -39,6 +43,9 @@ let clipboardFallback = ClipboardFallbackSetting(store: flagStore)
 let listFocus = ListFocusSetting(store: flagStore)
 let languages = LanguagesSetting(store: flagStore)
 let menuLanguage = MenuLanguageSetting(store: flagStore)
+let updateSetting = UpdateSetting(store: flagStore)
+/// D18; not asked in self-test mode.
+let loginItem = LoginItem(service: SMAppService.mainApp, openSettings: { SMAppService.openSystemSettingsLoginItems() })
 
 /// The owner's glossary file; the self-test's own temporary one in self-test mode.
 @MainActor
@@ -59,7 +66,16 @@ let glossary = glossaryFile()
 var tap: TapController?
 /// The grant as the last look saw it (`lookAtGrant()`).
 var grantWatch = GrantWatch()
+/// The new version was launched and may listen to the keyboard (D17): no tap starts here meanwhile.
+var tapIsHandedOver = false
 let glossaryWatcher = GlossaryWatcher(url: glossary.url) { ownerGlossaryChanged() }
+// Before the menu, which shows what it offers.
+let updates = Updates(
+    checks: updateSetting.isEnabled,
+    offerChanged: { statusMenu.refresh() },
+    stopTap: { handTapOver() },
+    startTap: { takeTapBack() }
+)
 // A global keeps the menu alive for the whole run; NSApplication holds no reference to it.
 let statusMenu = StatusMenu(state: { menuState() }, chose: { menuChose($0) })
 
@@ -79,7 +95,10 @@ func menuState() -> MenuState {
         chosenMenuLanguage: chosenMenuLanguage,
         accessibilityGranted: grantWatch.granted,
         tapRunning: tap != nil,
-        secureInput: tap?.secureInputOn == true ? .on(holder: SecureInputHolder.name()) : .off
+        secureInput: tap?.secureInputOn == true ? .on(holder: SecureInputHolder.name()) : .off,
+        launchesAtLogin: !isSelfTest && loginItem.isEnabled,
+        checksForUpdates: updateSetting.isEnabled,
+        update: updates.offer
     )
 }
 
@@ -87,6 +106,10 @@ func menuState() -> MenuState {
 @MainActor
 func menuChose(_ entry: MenuEntry) {
     switch entry {
+    case .offerUpdate:
+        updates.installOffered()
+    case .updateFailed:
+        updates.openReleasesPage()
     case .toggle:
         pauseSetting.toggle()
         tap?.setPaused(!pauseSetting.isEnabled)
@@ -98,6 +121,11 @@ func menuChose(_ entry: MenuEntry) {
     case .skipListsAndTables:
         listFocus.toggle()
         tap?.skipsListsAndTables = listFocus.isEnabled
+    case .launchAtLogin:
+        toggleLoginItem()
+    case .checkForUpdates:
+        updateSetting.toggle()
+        if !isSelfTest { updates.switched(on: updateSetting.isEnabled) }
     case .language(let item):
         languages.choose(item)
         if let tap { useChosenLanguages(in: tap) }
@@ -111,6 +139,19 @@ func menuChose(_ entry: MenuEntry) {
         NSApp.terminate(nil)
     case .notice, .separator, .languages, .menuLanguages:
         preconditionFailure("the menu offers no action for \(entry)")
+    }
+}
+
+/// «Запускать при входе» (D18); in self-test mode the owner's login item stays as it is.
+@MainActor
+func toggleLoginItem() {
+    guard !isSelfTest else { return }
+    do {
+        try loginItem.toggle()
+        launchLog.notice("launches at login: \(loginItem.isEnabled)")
+    } catch {
+        launchLog.error("the login item was not changed: \(String(describing: error), privacy: .public)")
+        NSSound.beep()
     }
 }
 
@@ -221,11 +262,33 @@ func grantWent(from controller: TapController) {
     statusMenu.refresh()
 }
 
+/// D17: the tap stops for good and logs its counts before the new version is launched: two versions never
+/// listen to the keyboard at once.
+@MainActor
+func handTapOver() {
+    tapIsHandedOver = true
+    tap?.stop()
+    tap?.logMetrics()
+    tap = nil
+    launchLog.notice("the tap stopped for the new version")
+    statusMenu.refresh()
+}
+
+/// The new version does not run: this one listens again. The watch forgets the grant it saw, so the look
+/// starts a tap as for a grant that has just come.
+@MainActor
+func takeTapBack() {
+    tapIsHandedOver = false
+    grantWatch.lost()
+    lookAtGrant()
+}
+
 /// One look at the grant (`GrantWatch`), AX trust and the right to post events each asked once: the
 /// tap starts when AX trust came and stops when the grant went; the log names both answers, and the
-/// menu shows every change of the grant.
+/// menu shows every change of the grant. No look while the tap is handed over (D17).
 @MainActor
 func lookAtGrant() {
+    guard !tapIsHandedOver else { return }
     let trusted = AXIsProcessTrusted()
     let canPost = CGPreflightPostEventAccess()
     let grantedBefore = grantWatch.granted
@@ -265,6 +328,7 @@ if !grantWatch.granted {
     launchLog.error("no Accessibility grant: no tap until it is granted in System Settings")
 }
 watchAccessibility()
+if !isSelfTest { updates.watch() }
 
 let terminationObserver = NotificationCenter.default.addObserver(
     forName: NSApplication.willTerminateNotification,
