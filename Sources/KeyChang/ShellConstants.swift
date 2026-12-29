@@ -34,7 +34,7 @@ enum ShellConstants {
     static let soundKey = "sound"
     /// D7: «Звук при исправлении» is off by default.
     static let soundByDefault = false
-    /// UserDefaults key of the switch «Проверять обновления» (D17); renaming it silently resets the
+    /// UserDefaults key of the switch «Проверять обновления раз в сутки» (D17); renaming it silently resets the
     /// owner's choice.
     static let checkForUpdatesKey = "checkForUpdates"
     /// D17: on by default, so a new version is heard of at all; the question carries nothing but the app's name (I8).
@@ -52,7 +52,8 @@ enum ShellConstants {
     static let updateSettleTime = Duration.seconds(3)
     /// The standard macOS quit shortcut, ⌘Q.
     static let quitKeyEquivalent = "q"
-    /// System Settings at Privacy & Security › Accessibility; the URL scheme System Settings registers.
+    /// System Settings at the list of apps that may control the Mac: Accessibility, since macOS 27.3 System & App
+    /// Protection Override under the same anchor (F23); the URL scheme System Settings registers.
     static let accessibilitySettingsURL = "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"
     /// The Accessibility grant is looked at this often for the whole run: the owner comes back from
     /// System Settings to a working app within a second, a grant seen to go stops the tap within

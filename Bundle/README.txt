@@ -17,9 +17,13 @@ INSTALL
    The button stays for about an hour after step 2.
    The same with one command in Terminal:
        xattr -dr com.apple.quarantine /Applications/KeyChang.app
-4. The KeyChang icon appears in the menu bar. In its menu choose "Grant Access…" and turn KeyChang on in
-   the Accessibility list. Without it the app sees no key presses and corrects nothing. It needs no other
-   permission.
+4. The KeyChang icon appears in the menu bar. In its menu choose "Grant Access…". Without this
+   permission the app sees no key presses and corrects nothing. It needs no other.
+   macOS 27.3 or newer: System & App Protection Override opens. Press +, pick KeyChang, choose "Override
+   System Protections" (not "Choose Apps"), confirm the five warnings, press "Allow System & App Protection
+   Override" and enter your password. The warnings are fair: an app with this permission can see what you
+   type. KeyChang needs that to find a word in the wrong layout, and stores and sends none of it.
+   Older macOS: turn KeyChang on in the Accessibility list.
 
 
 HOW TO USE
@@ -63,14 +67,14 @@ The menu:
 - Menu Language: English, French or Russian; the system's until you pick one;
 - Open Glossary…: your words and terms to leave alone, one a line;
 - Launch at Login: off until you tick it;
-- Check for Updates: once a day the app asks GitHub for the latest version; untick it to stop that;
+- Check for Updates Daily: once a day the app asks GitHub for the latest version; untick it to stop that;
+- Check for Updates Now: asks at once; open the menu again to read the answer in its first line;
 - Turn Off pauses the app, Quit ends it.
 
 
 IMPORTANT
 
-- Do not turn KeyChang off in Accessibility or remove it from there while it runs: choose Quit in its
-  menu first. Otherwise typing may freeze.
+- Do not take the permission away from KeyChang while it runs: choose Quit in its menu first. Otherwise typing may freeze.
 - What you type is not stored or sent anywhere: the network is used for updates only. On disk the app keeps
   only its settings and your glossary (~/Library/Application Support/KeyChang): the words you undid by
   gesture and the words you converted by gesture, with a count. Nothing else you type goes there.
@@ -81,7 +85,7 @@ UPDATE AND REMOVE
 - Update: when there is a new version, the menu begins with "New Version …! Update?". Click it: the app
   replaces itself and starts again. It takes only versions signed by me. You need not grant the access
   again. If you have 0.3, do it by hand once: Quit, replace KeyChang.app in Applications, repeat steps 2–3.
-- Remove: Quit, delete KeyChang.app, then remove KeyChang from the Accessibility list.
+- Remove: Quit, delete KeyChang.app, then remove KeyChang from the list where you granted the access.
 
 
 This is a beta. If something was corrected for no reason or was not corrected, tell me what you typed and

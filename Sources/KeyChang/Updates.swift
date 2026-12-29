@@ -58,6 +58,16 @@ final class Updates {
         handle(.switched(on: on, at: Date()))
     }
 
+    /// «Проверить обновления сейчас»: the answer is the menu's first line.
+    func checkNow() {
+        handle(.asked(Date()))
+    }
+
+    /// The menu closed.
+    func answerSeen() {
+        handle(.seen)
+    }
+
     /// «Новая версия! Обновить?»
     func installOffered() {
         handle(.chosen)

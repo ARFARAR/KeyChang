@@ -30,11 +30,20 @@ Settings → Keyboard → Input Sources.
 
 ### The permission
 
-KeyChang needs **Accessibility**, and nothing else: System Settings → Privacy & Security →
-Accessibility → turn KeyChang on. The menu's **Grant Access…** opens that page. macOS puts two things
-behind this one switch: seeing key presses in other apps, and typing in them. KeyChang needs the first to
-notice a word in the wrong layout and the second to replace it. Until you grant it, the app sees no keys
-and corrects nothing.
+KeyChang needs one permission, and macOS words it alarmingly. That is fair: an app with it can see what you
+type and type for you. KeyChang needs the first to notice a word in the wrong layout and the second to
+replace it; until you grant it, the app sees no keys and corrects nothing. What keeps it honest is
+[below](#why-it-is-safe-by-design).
+
+**macOS 27.3 or newer.** The menu's **Grant Access…** opens System Settings → Privacy & Security → **System &
+App Protection Override**. There:
+
+1. Press **+** and pick KeyChang: under **Recently Requested**, or with **Choose App…** from Applications.
+2. Choose **Override System Protections**, not **Choose Apps**: that one would limit KeyChang to the apps you list.
+3. Confirm each of the five warnings, press **Allow System & App Protection Override** and enter your password.
+
+**Older macOS.** The same menu item opens the section called **Accessibility** (in macOS 27.0–27.2 **Device
+Control and Data Access**): turn KeyChang on in its list. A permission given there stays valid after an update to 27.3.
 
 It never asks for Input Monitoring, Screen Recording, Full Disk Access, the microphone, the camera or
 your contacts. If something calling itself KeyChang does, it is not this app.
@@ -59,8 +68,9 @@ Just type. A word is checked when you end it with a Space or a Tab.
 - **Open Glossary…**: your own list of words to leave alone, one a line.
 - **Launch at Login** is off until you tick it.
 - **New Version 0.5! Update?** appears at the top of the menu when there is one. One click downloads it,
-  checks it, replaces the app and starts it again; you need not grant the access anew. **Check for Updates**
-  switches the daily check off.
+  checks it, replaces the app and starts it again; you need not grant the access anew. **Check for Updates
+  Daily** can be unticked; **Check for Updates Now** asks at once, and the answer is the first line when you
+  open the menu again.
 
 It leaves alone password fields, a word ended with Return, and, unless you switch it off, lists and
 tables.
@@ -111,9 +121,10 @@ are corrected, and at most 0.03 % of correct ones are changed by mistake; real t
 An app that sees the keyboard has to earn trust. These are properties of the code, which you can check:
 
 - **The network is for updates only.** At launch and once a day the app asks GitHub for the latest release;
-  untick **Check for Updates** and it never does. The request says nothing about you or your typing; GitHub
-  sees your IP address, as any site does. The networking code is one module, `Sources/KeyChangUpdate`, which
-  has no access to the modules that see keys. No analytics, no crash reports.
+  untick **Check for Updates Daily** and it asks only when you choose **Check for Updates Now**. The request
+  says nothing about you or your typing; GitHub sees your IP address, as any site does. The networking code is
+  one module, `Sources/KeyChangUpdate`, which has no access to the modules that see keys. No analytics, no
+  crash reports.
 - **An update must carry the author's signature.** The app installs only a newer version signed with the same
   certificate as itself. Whoever broke into the GitHub account could not send you their own app this way.
 - **No third-party code.** The package has no dependencies: only Swift and macOS itself.

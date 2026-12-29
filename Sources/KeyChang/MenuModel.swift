@@ -37,7 +37,7 @@ enum MenuEntry: Equatable {
     case offerUpdate(AppVersion)
     case updateFailed
     case toggle(title: String)
-    /// Why nothing is corrected now, or that an update is being installed: a line to read, not to click.
+    /// Why nothing is corrected now, or how it stands with an update: a line to read, not to click.
     case notice(String)
     case grantAccess
     case sound(checked: Bool)
@@ -45,6 +45,8 @@ enum MenuEntry: Equatable {
     case skipListsAndTables(checked: Bool)
     case launchAtLogin(checked: Bool)
     case checkForUpdates(checked: Bool)
+    /// D17: the owner asks for a new version now.
+    case checkNow
     /// The submenu «Языки» (D15) with its lines.
     case languages([LanguageItem])
     /// One line of that submenu.
@@ -71,6 +73,9 @@ enum MenuModel {
         case .available(let version): entries.append(.offerUpdate(version))
         case .installing: entries.append(.notice(texts.updating))
         case .failed: entries.append(.updateFailed)
+        case .checking: entries.append(.notice(texts.checkingForUpdates))
+        case .upToDate(let version): entries.append(.notice(texts.upToDate(version.description)))
+        case .checkFailed: entries.append(.notice(texts.updateCheckFailed))
         }
         if !state.accessibilityGranted {
             entries += [.notice(texts.accessibilityNotice), .grantAccess]
@@ -90,6 +95,7 @@ enum MenuModel {
             .skipListsAndTables(checked: state.skipListsAndTables),
             .launchAtLogin(checked: state.launchesAtLogin),
             .checkForUpdates(checked: state.checksForUpdates),
+            .checkNow,
         ]
         if !state.languages.isEmpty { entries.append(.languages(state.languages)) }
         entries += [.menuLanguages(chosen: state.chosenMenuLanguage), .openGlossary, .separator, .quit]

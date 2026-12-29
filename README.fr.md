@@ -31,11 +31,24 @@ Réglages Système → Clavier → « Méthodes de saisie ».
 
 ### L’autorisation
 
-KeyChang a besoin de l’**« Accessibilité »**, et de rien d’autre : Réglages Système → « Confidentialité et
-sécurité » → « Accessibilité » → activez KeyChang. L’élément de menu **« Donner l’accès… »** ouvre cette page.
-Derrière ce seul interrupteur, macOS place deux choses : voir les touches frappées dans les autres apps, et y
-écrire. KeyChang a besoin de la première pour repérer un mot tapé avec la mauvaise disposition, et de la
-seconde pour le remplacer. Sans cette autorisation, l’app ne voit aucune touche et ne corrige rien.
+KeyChang a besoin d’une seule autorisation, que macOS présente en termes alarmants. C’est justifié : une app qui
+l’a peut voir ce que vous tapez et taper à votre place. KeyChang a besoin de la première chose pour repérer un
+mot tapé avec la mauvaise disposition, et de la seconde pour le remplacer ; sans cette autorisation, l’app ne
+voit aucune touche et ne corrige rien. Ce qui la rend digne de confiance est expliqué
+[plus bas](#pourquoi-lapp-est-sûre-par-conception).
+
+**macOS 27.3 ou version ultérieure.** L’élément de menu **« Donner l’accès… »** ouvre Réglages Système →
+« Confidentialité et sécurité » → **« Ignorer les protections du système et des apps »**. Là :
+
+1. Cliquez sur **+** et choisissez KeyChang : sous **« Demande récente »**, ou avec **« Choisir une app… »** dans
+   Applications.
+2. Choisissez **« Ignorer les protections système »**, et non **« Choisir des apps »**, qui limiterait KeyChang aux
+   apps de votre liste.
+3. Confirmez les cinq avertissements, cliquez sur **« Permettre d’ignorer les protections du système et des
+   apps »** et saisissez votre mot de passe.
+
+**macOS plus ancien.** Le même élément de menu ouvre la section **« Accessibilité »** (son nom est différent dans
+macOS 27.0 à 27.2) : activez KeyChang dans la liste. Une autorisation donnée là reste valable après le passage à 27.3.
 
 Elle ne demande jamais la « Surveillance de l’entrée », l’enregistrement de l’écran, l’accès complet au
 disque, le micro, l’appareil photo ni vos contacts. Si quelque chose qui se présente comme KeyChang les
@@ -63,7 +76,8 @@ Retirer l’accès à une app en marche par laquelle passe le clavier peut bloqu
 - **« Lancer à l’ouverture de session »** est désactivé tant que vous ne le cochez pas.
 - **« Nouvelle version 0.5 ! Mettre à jour ? »** apparaît en haut du menu quand il y en a une. Un clic la
   télécharge, la vérifie, remplace l’app et la relance ; l’autorisation reste valable. **« Rechercher les
-  mises à jour »** permet de désactiver la vérification quotidienne.
+  mises à jour chaque jour »** se décoche ; **« Rechercher les mises à jour maintenant »** interroge tout de
+  suite, et la réponse est la première ligne quand vous rouvrez le menu.
 
 L’app ne touche pas aux champs de mot de passe, ni à un mot terminé par Retour, ni, sauf si vous désactivez
 ce réglage, aux listes et aux tableaux.
@@ -118,8 +132,9 @@ par erreur ; les chiffres seront différents sur de vrais textes.
 Une app qui voit le clavier doit mériter la confiance. Voici des propriétés du code, que vous pouvez vérifier :
 
 - **Le réseau ne sert qu’aux mises à jour.** Au lancement puis une fois par jour, l’app demande à GitHub
-  quelle est la dernière version ; décochez **« Rechercher les mises à jour »** et elle ne le fait plus. La
-  requête ne dit rien de vous ni de ce que vous tapez ; GitHub voit votre adresse IP, comme tout site. Le code
+  quelle est la dernière version ; décochez **« Rechercher les mises à jour chaque jour »** et elle ne le fait plus
+  qu’à votre demande. La requête ne dit rien de vous ni de ce que vous tapez ; GitHub voit votre adresse IP,
+  comme tout site. Le code
   réseau tient dans un seul module, `Sources/KeyChangUpdate`, qui n’a pas accès à ceux qui voient les touches.
   Ni statistiques, ni rapports de plantage.
 - **Une mise à jour doit porter la signature de l’auteur.** L’app n’installe qu’une version plus récente,

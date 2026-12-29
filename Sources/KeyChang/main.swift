@@ -69,15 +69,15 @@ var grantWatch = GrantWatch()
 /// The new version was launched and may listen to the keyboard (D17): no tap starts here meanwhile.
 var tapIsHandedOver = false
 let glossaryWatcher = GlossaryWatcher(url: glossary.url) { ownerGlossaryChanged() }
-// Before the menu, which shows what it offers.
-let updates = Updates(
+// Before the menu, which shows what it offers. The two name each other, so their types are written out.
+let updates: Updates = Updates(
     checks: updateSetting.isEnabled,
     offerChanged: { statusMenu.refresh() },
     stopTap: { handTapOver() },
     startTap: { takeTapBack() }
 )
 // A global keeps the menu alive for the whole run; NSApplication holds no reference to it.
-let statusMenu = StatusMenu(state: { menuState() }, chose: { menuChose($0) })
+let statusMenu: StatusMenu = StatusMenu(state: { menuState() }, chose: { menuChose($0) }, closed: { updates.answerSeen() })
 
 /// What the menu shows now (D7, Q3); the grant as the watch last saw it, so a tap that does not
 /// run is shown only once a start was tried.
@@ -126,6 +126,8 @@ func menuChose(_ entry: MenuEntry) {
     case .checkForUpdates:
         updateSetting.toggle()
         if !isSelfTest { updates.switched(on: updateSetting.isEnabled) }
+    case .checkNow:
+        if !isSelfTest { updates.checkNow() }
     case .language(let item):
         languages.choose(item)
         if let tap { useChosenLanguages(in: tap) }

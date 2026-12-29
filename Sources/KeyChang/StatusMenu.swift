@@ -22,13 +22,19 @@ final class StatusMenu: NSObject, NSMenuDelegate {
     private let correctionSound: SystemSoundID
     private let state: @MainActor () -> MenuState
     private let chose: @MainActor (MenuEntry) -> Void
+    private let closed: @MainActor () -> Void
 
     /// `state` is asked on every render; `chose` gets every entry the owner picks, and the menu
-    /// renders again right after it.
-    init(state: @escaping @MainActor () -> MenuState, chose: @escaping @MainActor (MenuEntry) -> Void) {
+    /// renders again right after it; `closed`: the owner has read the menu.
+    init(
+        state: @escaping @MainActor () -> MenuState,
+        chose: @escaping @MainActor (MenuEntry) -> Void,
+        closed: @escaping @MainActor () -> Void
+    ) {
         correctionSound = Self.systemSound(named: ShellConstants.correctionSoundName)
         self.state = state
         self.chose = chose
+        self.closed = closed
         super.init()
         statusItem.button?.image = Self.menuBarIcon()
         menu.delegate = self
@@ -48,6 +54,10 @@ final class StatusMenu: NSObject, NSMenuDelegate {
 
     func menuNeedsUpdate(_ menu: NSMenu) {
         refresh()
+    }
+
+    func menuDidClose(_ menu: NSMenu) {
+        closed()
     }
 
     /// D7: the icon flashes on every correction; with `sound`, the owner hears it too. It runs inside
@@ -106,6 +116,8 @@ final class StatusMenu: NSObject, NSMenuDelegate {
             let item = choice(entry, title: texts.checkForUpdates, checked: checked, target: target)
             item.toolTip = texts.checkForUpdatesToolTip
             return item
+        case .checkNow:
+            return choice(entry, title: texts.checkForUpdatesNow, target: target)
         case .languages(let items):
             return submenu(texts.languages, of: items.map(MenuEntry.language), texts: texts, target: target)
         case .language(let line):
